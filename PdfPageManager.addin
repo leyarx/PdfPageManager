@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+	<AddIn Type="Application">
+		<Name>PdfPageManager</Name>
+		<Assembly>PdfPageManager.dll</Assembly>
+		<FullClassName>PdfPageManager.Application</FullClassName>
+		<AddInId>1CF58B8C-7A92-4795-ACE6-12C3A9532487</AddInId>
+		<VendorId>LEYARX</VendorId>
+		<VendorDescription>Yaroslav Levandovskyi, https://github.com/leyarx</VendorDescription>
+	</AddIn>
+</RevitAddIns> 

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>b5d29b6c-5ecc-40a5-b09d-cf9477a970ca</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>PdfPageManager</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Application.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Behaviors\BindableSelection.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Behaviors\PageDragDrop.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Command.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Converters\EnumToBooleanConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Converters\EnumToVisibilityConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Converters\ScaleMultiplyConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)Models\PageReference.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\FileDialogService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IFileDialogService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IPageClipboardService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfAssemblyService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfDocumentCache.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfLibraryService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfRenderService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PageClipboardService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PdfAssemblyService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PdfDocumentCache.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PdfLibraryService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PdfRenderService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ViewModels\MainViewModel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ViewModels\PageViewModel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ViewModels\RelayCommand.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ViewModels\ViewMode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ViewModels\ViewModelBase.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="$(MSBuildThisFileDirectory)MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="$(MSBuildThisFileDirectory)Resources\pdf.ico">
+      <Link>Resources\%(RecursiveDir)%(FileName)%(Extension)</Link>
+    </Resource>
+  </ItemGroup>
+</Project>

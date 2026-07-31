@@ -1,0 +1,181 @@
+<Window x:Class="PdfPageManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:PdfPageManager.Converters"
+        xmlns:behaviors="clr-namespace:PdfPageManager.Behaviors"
+        xmlns:vm="clr-namespace:PdfPageManager.ViewModels"
+        Title="{Binding WindowTitle}"
+        Height="740" Width="1100"
+        d:DataContext="{d:DesignInstance vm:MainViewModel}"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Icon="/PdfPageManager;component/Resources/pdf.ico"
+        >
+
+    <Window.Resources>
+        <conv:EnumToBooleanConverter x:Key="EnumToBool"/>
+        <conv:EnumToVisibilityConverter x:Key="EnumToVis"/>
+        <conv:ScaleMultiplyConverter x:Key="ScaleMultiply"/>
+
+        <ContextMenu x:Key="PageContextMenu">
+            <MenuItem Header="Rotate Left"
+                      Command="{Binding PlacementTarget.Tag.RotateLeftCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <MenuItem Header="Rotate Right"
+                      Command="{Binding PlacementTarget.Tag.RotateRightCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <Separator/>
+            <MenuItem Header="Insert Pages..."
+                      Command="{Binding PlacementTarget.Tag.InsertCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <MenuItem Header="Replace with PDF..."
+                      Command="{Binding PlacementTarget.Tag.ReplaceCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <MenuItem Header="Rename"
+                      Command="{Binding PlacementTarget.Tag.RenameCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <Separator/>
+            <MenuItem Header="Copy"
+                      Command="{Binding PlacementTarget.Tag.CopyCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <MenuItem Header="Cut"
+                      Command="{Binding PlacementTarget.Tag.CutCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <MenuItem Header="Paste"
+                      Command="{Binding PlacementTarget.Tag.PasteCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            <Separator/>
+            <MenuItem Header="Delete"
+                      Command="{Binding PlacementTarget.Tag.RemoveCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+        </ContextMenu>
+
+        <DataTemplate x:Key="ListItemTemplate">
+            <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Padding="6"
+                    Tag="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext}"
+                    ContextMenu="{StaticResource PageContextMenu}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="80"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="72" Height="72" Background="#F2F2F2">
+                        <Image Source="{Binding Thumbnail}" Stretch="Uniform"/>
+                    </Border>
+                    <TextBlock x:Name="NameText" Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center"
+                               Margin="10,0,0,0" FontSize="14" TextTrimming="CharacterEllipsis"/>
+                    <TextBox x:Name="NameEditBox" Grid.Column="1" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                             VerticalAlignment="Center" Margin="10,0,0,0" FontSize="14" Visibility="Collapsed"
+                             IsVisibleChanged="RenameTextBox_IsVisibleChanged"
+                             PreviewKeyDown="RenameTextBox_PreviewKeyDown"
+                             LostFocus="RenameTextBox_LostFocus"/>
+                </Grid>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsRenaming}" Value="True">
+                    <Setter TargetName="NameText" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="NameEditBox" Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate x:Key="TileItemTemplate">
+            <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="6" Padding="6"
+                    Tag="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext}"
+                    ContextMenu="{StaticResource PageContextMenu}">
+                <StackPanel>
+                    <Border Background="#F2F2F2"
+                            Width="{Binding DataContext.PreviewScale, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource ScaleMultiply}, ConverterParameter=150}"
+                            Height="{Binding DataContext.PreviewScale, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource ScaleMultiply}, ConverterParameter=150}">
+                        <Image Source="{Binding Thumbnail}" Stretch="Uniform" Margin="4"/>
+                    </Border>
+                    <Grid Margin="0,6,0,0"
+                          Width="{Binding DataContext.PreviewScale, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource ScaleMultiply}, ConverterParameter=150}">
+                        <TextBlock x:Name="NameText" Text="{Binding Name}" HorizontalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBox x:Name="NameEditBox" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                 Visibility="Collapsed" TextAlignment="Center"
+                                 IsVisibleChanged="RenameTextBox_IsVisibleChanged"
+                                 PreviewKeyDown="RenameTextBox_PreviewKeyDown"
+                                 LostFocus="RenameTextBox_LostFocus"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsRenaming}" Value="True">
+                    <Setter TargetName="NameText" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="NameEditBox" Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <Style x:Key="PageListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <EventSetter Event="MouseDoubleClick" Handler="PageItem_MouseDoubleClick"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#CCE5FF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button Content="Rotate Left" Command="{Binding RotateLeftCommand}" Margin="2"/>
+                <Button Content="Rotate Right" Command="{Binding RotateRightCommand}" Margin="2"/>
+                <Button Content="Remove" Command="{Binding RemoveCommand}" Margin="2"/>
+                <Button Content="Insert Pages..." Command="{Binding InsertCommand}" Margin="2"/>
+
+                <Separator/>
+
+                <RadioButton Content="List" GroupName="ViewMode" Margin="6,0" VerticalAlignment="Center"
+                             IsChecked="{Binding CurrentViewMode, Converter={StaticResource EnumToBool}, ConverterParameter=List}"/>
+                <RadioButton Content="Tile" GroupName="ViewMode" Margin="6,0" VerticalAlignment="Center"
+                             IsChecked="{Binding CurrentViewMode, Converter={StaticResource EnumToBool}, ConverterParameter=Tile}"/>
+
+                <Separator/>
+
+                <TextBlock Text="Preview scale" VerticalAlignment="Center" Margin="4,0"/>
+                <Slider Minimum="0.4" Maximum="5.0" Width="150" VerticalAlignment="Center"
+                        Value="{Binding PreviewScale}"
+                        IsEnabled="{Binding CurrentViewMode, Converter={StaticResource EnumToBool}, ConverterParameter=Tile}"/>
+
+                <Separator/>
+
+                <Button Content="Save" Command="{Binding SaveCommand}" Margin="2"/>
+                <Button Content="Save As..." Command="{Binding SaveAsCommand}" Margin="2"/>
+                <Button Content="Open PDF..." Command="{Binding OpenCommand}" Margin="2"/>
+            </ToolBar>
+        </ToolBarTray>
+
+        <Grid>
+            <ListBox x:Name="ListModeListBox"
+                     ItemsSource="{Binding Pages}"
+                     ItemTemplate="{StaticResource ListItemTemplate}"
+                     ItemContainerStyle="{StaticResource PageListBoxItemStyle}"
+                     SelectionMode="Extended"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     Visibility="{Binding CurrentViewMode, Converter={StaticResource EnumToVis}, ConverterParameter=List}"
+                     behaviors:PageDragDrop.IsEnabled="True"
+                     behaviors:PageDragDrop.Pages="{Binding Pages}"
+                     behaviors:PageDragDrop.DropFilesCommand="{Binding DropFilesCommand}"
+                     behaviors:BindableSelection.SelectedItems="{Binding SelectedPages}"/>
+
+            <ListBox x:Name="TileModeListBox"
+                     ItemsSource="{Binding Pages}"
+                     ItemTemplate="{StaticResource TileItemTemplate}"
+                     ItemContainerStyle="{StaticResource PageListBoxItemStyle}"
+                     SelectionMode="Extended"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     Visibility="{Binding CurrentViewMode, Converter={StaticResource EnumToVis}, ConverterParameter=Tile}"
+                     behaviors:PageDragDrop.IsEnabled="True"
+                     behaviors:PageDragDrop.Pages="{Binding Pages}"
+                     behaviors:PageDragDrop.DropFilesCommand="{Binding DropFilesCommand}"
+                     behaviors:BindableSelection.SelectedItems="{Binding SelectedPages}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+        </Grid>
+    </DockPanel>
+</Window>

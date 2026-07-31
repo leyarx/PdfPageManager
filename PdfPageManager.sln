@@ -1,0 +1,67 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PdfPageManager.2025", "PdfPageManager.2025\PdfPageManager.2025.csproj", "{786D0AE5-4B4A-49CB-BC8B-985843C8B7CA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PdfPageManager.Desktop", "PdfPageManager.Desktop\PdfPageManager.Desktop.csproj", "{81F184AB-D037-8171-9B9C-F8E69F53079A}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "PdfPageManager", "PdfPageManager\PdfPageManager.shproj", "{B5D29B6C-5ECC-40A5-B09D-CF9477A970CA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PdfPageManager.2026", "PdfPageManager.2026\PdfPageManager.2026.csproj", "{C3D5D8EE-9EFE-4B84-AFC1-86AD5BFCACB0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PdfPageManager.2027", "PdfPageManager.2027\PdfPageManager.2027.csproj", "{D188783B-1116-4F87-BF3E-2CA1D444F10F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		PdfPageManager.addin = PdfPageManager.addin
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Installer", "Installer\Installer.csproj", "{1ED552DC-C81F-B5C2-8CA8-BF8BDC334B01}"
+	ProjectSection(ProjectDependencies) = postProject
+		{786D0AE5-4B4A-49CB-BC8B-985843C8B7CA} = {786D0AE5-4B4A-49CB-BC8B-985843C8B7CA}
+		{C3D5D8EE-9EFE-4B84-AFC1-86AD5BFCACB0} = {C3D5D8EE-9EFE-4B84-AFC1-86AD5BFCACB0}
+		{D188783B-1116-4F87-BF3E-2CA1D444F10F} = {D188783B-1116-4F87-BF3E-2CA1D444F10F}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{786D0AE5-4B4A-49CB-BC8B-985843C8B7CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{786D0AE5-4B4A-49CB-BC8B-985843C8B7CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{786D0AE5-4B4A-49CB-BC8B-985843C8B7CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{786D0AE5-4B4A-49CB-BC8B-985843C8B7CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81F184AB-D037-8171-9B9C-F8E69F53079A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81F184AB-D037-8171-9B9C-F8E69F53079A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81F184AB-D037-8171-9B9C-F8E69F53079A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81F184AB-D037-8171-9B9C-F8E69F53079A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3D5D8EE-9EFE-4B84-AFC1-86AD5BFCACB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3D5D8EE-9EFE-4B84-AFC1-86AD5BFCACB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3D5D8EE-9EFE-4B84-AFC1-86AD5BFCACB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3D5D8EE-9EFE-4B84-AFC1-86AD5BFCACB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D188783B-1116-4F87-BF3E-2CA1D444F10F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D188783B-1116-4F87-BF3E-2CA1D444F10F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D188783B-1116-4F87-BF3E-2CA1D444F10F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D188783B-1116-4F87-BF3E-2CA1D444F10F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1ED552DC-C81F-B5C2-8CA8-BF8BDC334B01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1ED552DC-C81F-B5C2-8CA8-BF8BDC334B01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1ED552DC-C81F-B5C2-8CA8-BF8BDC334B01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1ED552DC-C81F-B5C2-8CA8-BF8BDC334B01}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {92A073AD-E5AF-4AA9-A22A-5703AF93A0C8}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		PdfPageManager\PdfPageManager.projitems*{786d0ae5-4b4a-49cb-bc8b-985843c8b7ca}*SharedItemsImports = 5
+		PdfPageManager\PdfPageManager.projitems*{81f184ab-d037-8171-9b9c-f8e69f53079a}*SharedItemsImports = 5
+		PdfPageManager\PdfPageManager.projitems*{b5d29b6c-5ecc-40a5-b09d-cf9477a970ca}*SharedItemsImports = 13
+		PdfPageManager\PdfPageManager.projitems*{c3d5d8ee-9efe-4b84-afc1-86ad5bfcacb0}*SharedItemsImports = 5
+		PdfPageManager\PdfPageManager.projitems*{d188783b-1116-4f87-bf3e-2ca1d444f10f}*SharedItemsImports = 5
+	EndGlobalSection
+EndGlobal

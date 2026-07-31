@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+	</PropertyGroup>
+
+	<!-- Add the InnoSetup Dependency Tooling -->
+	<ItemGroup>
+		<PackageReference Include="Tools.InnoSetup" Version="7.0.2" PrivateAssets="All" />
+	</ItemGroup>
+
+	<!-- Automate compilation during your Publish workflow -->
+	<Target Name="CompileInstaller" AfterTargets="Build">
+		<Message Importance="High" Text="Compiling Inno Setup Installer..." />
+		<Exec Command="$(PkgTools_InnoSetup)\tools\ISCC.exe &quot;$(ProjectDir)Installer.iss&quot;" />
+	</Target>
+
+</Project>
