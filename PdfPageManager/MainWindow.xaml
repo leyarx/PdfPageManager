@@ -143,6 +143,17 @@
                 <Button Content="Save" Command="{Binding SaveCommand}" Margin="2"/>
                 <Button Content="Save As..." Command="{Binding SaveAsCommand}" Margin="2"/>
                 <Button Content="Open PDF..." Command="{Binding OpenCommand}" Margin="2"/>
+
+                <Separator/>
+
+                <Menu>
+                    <MenuItem Header="?">
+                        <MenuItem Header="View Help" Command="{Binding ViewHelpCommand}" />
+                        <MenuItem Header="Privacy Policy" Command="{Binding PrivacyPolicyCommand}" />
+                        <MenuItem Header="About PDF Page Manager" Command="{Binding AboutCommand}" />
+                    </MenuItem>
+                </Menu>
+
             </ToolBar>
         </ToolBarTray>
 

@@ -1,10 +1,12 @@
-using System;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Windows.Input;
 using PdfPageManager.Models;
 using PdfPageManager.Services;
+using System;
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
 
 namespace PdfPageManager.ViewModels
 {
@@ -69,6 +71,9 @@ namespace PdfPageManager.ViewModels
         public ICommand DropFilesCommand { get; }
         public ICommand SwitchToListViewCommand { get; }
         public ICommand SwitchToTileViewCommand { get; }
+        public ICommand ViewHelpCommand { get; }
+        public ICommand PrivacyPolicyCommand { get; }
+        public ICommand AboutCommand { get; }
 
         public MainViewModel(
             IPdfDocumentCache documentCache,
@@ -102,6 +107,9 @@ namespace PdfPageManager.ViewModels
             DropFilesCommand = new RelayCommand(p => OnFilesDropped(p as string[]));
             SwitchToListViewCommand = new RelayCommand(_ => CurrentViewMode = ViewMode.List);
             SwitchToTileViewCommand = new RelayCommand(_ => CurrentViewMode = ViewMode.Tile);
+            ViewHelpCommand = new RelayCommand(_ => ViewHelp());
+            PrivacyPolicyCommand = new RelayCommand(_ => PrivacyPolicy());
+            AboutCommand = new RelayCommand(_ => About());
 
             Pages.CollectionChanged += (_, _) => IsDirty = true;
             SelectedPages.CollectionChanged += (_, _) => RaiseSelectionDependentCommands();
@@ -276,6 +284,36 @@ namespace PdfPageManager.ViewModels
 
             CurrentPdfPath = path;
             IsDirty = false;
+        }
+
+        private void ViewHelp()
+        {
+            string url = "https://apps.autodesk.com/RVT/en/Detail/HelpDoc?appId=6538814874927149262&appLang=en&os=Win64&mode=preview";
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = url,
+                UseShellExecute = true
+            });
+        }
+
+        private void PrivacyPolicy()
+        {
+            string url = "https://leyarx.github.io/PdfPageManager/privacy-policy.html";
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = url,
+                UseShellExecute = true
+            });
+        }
+
+        private void About()
+        {
+            MessageBox.Show(
+                "PDF Page Manager 1.0.0 by leyarx",
+                "About PDF Page Manager",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information
+            );
         }
     }
 }

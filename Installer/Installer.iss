@@ -23,7 +23,7 @@ SetupWindowTitle =  Setup {#SetupSetting("AppName")} Version: {#SetupSetting("Ap
 
 [Files]
 Source: "..\.bundle\*"; Excludes: "*.pdb"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-
+Source: "..\.bundle\*"; Excludes: "*.pdb"; DestDir: "{commonpf64}\Autodesk\ApplicationPlugins\PdfPageManager.bundle"; Flags: ignoreversion recursesubdirs createallsubdirs; Check: IsForAllUsers
 
 [Code]
 var
@@ -69,5 +69,15 @@ begin
     end;
   end;
   Result := True;
+end;
+
+function IsOnlyForMe(): Boolean;
+begin
+  Result := OptionPage.Values[1];
+end;
+
+function IsForAllUsers(): Boolean;
+begin
+  Result := OptionPage.Values[0];
 end;
 

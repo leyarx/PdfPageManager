@@ -11,8 +11,17 @@
 
 	<!-- Automate compilation during your Publish workflow -->
 	<Target Name="CompileInstaller" AfterTargets="Build">
+		<Message Importance="High" Text="Copying PackageContents before compiling Inno Setup Installer..." />
+		<Copy
+		  SourceFiles="$(ProjectDir)PackageContents.xml"
+		  DestinationFolder="$(SolutionDir).bundle\" />
+		
 		<Message Importance="High" Text="Compiling Inno Setup Installer..." />
 		<Exec Command="$(PkgTools_InnoSetup)\tools\ISCC.exe &quot;$(ProjectDir)Installer.iss&quot;" />
 	</Target>
 
+	<Target Name="DeleteInstallerFolderOnClean" AfterTargets="Clean">
+		<RemoveDir Directories="$(ProjectDir)Installer" />
+	</Target>
+	
 </Project>
