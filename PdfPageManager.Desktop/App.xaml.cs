@@ -48,7 +48,7 @@ namespace PdfPageManager
                 _pdfLibraryService.SetLicenseKey(licenseKey);
                 _pdfLibraryService.Initialize();
 
-                _documentCache = new PdfDocumentCache();
+                _documentCache = new PdfDocumentCache(new PasswordPromptService());
                 IPdfRenderService renderService = new PdfRenderService();
                 IPdfAssemblyService assemblyService = new PdfAssemblyService();
                 IFileDialogService fileDialogService = new FileDialogService();

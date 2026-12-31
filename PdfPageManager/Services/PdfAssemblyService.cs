@@ -6,7 +6,7 @@ namespace PdfPageManager.Services
 {
     public class PdfAssemblyService : IPdfAssemblyService
     {
-        public void SaveAs(IEnumerable<PageViewModel> pagesInOrder, string outputPath)
+        public void SaveAs(IEnumerable<PageViewModel> pagesInOrder, string outputPath, PdfSecurityInfo? security)
         {
             using var output = new Document();
 
@@ -26,6 +26,16 @@ namespace PdfPageManager.Services
             }
             
             output.PageLabels = pageLabels;
+
+            if (security is { IsEncrypted: true })
+            {
+                // Keep the source file's protection. If the owner password was never needed (no edit
+                // restrictions), the open password doubles as the owner password.
+                var userPassword = security.UserPassword ?? "";
+                var ownerPassword = security.OwnerPassword ?? security.UserPassword ?? "";
+                output.Secure(security.Flags, userPassword, ownerPassword); // requires the full save below
+            }
+
             output.Save(SaveFlags.Full, outputPath);
         }
     }

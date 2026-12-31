@@ -10,6 +10,7 @@ namespace PdfPageManager.Services
     /// </summary>
     public interface IPdfAssemblyService
     {
-        void SaveAs(IEnumerable<PageViewModel> pagesInOrder, string outputPath);
+        /// <param name="security">When encrypted, the same passwords and permissions are applied to the output.</param>
+        void SaveAs(IEnumerable<PageViewModel> pagesInOrder, string outputPath, PdfSecurityInfo? security);
     }
 }
