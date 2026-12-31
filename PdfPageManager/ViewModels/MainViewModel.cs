@@ -7,6 +7,8 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using Document = Datalogics.PDFL.Document;
+using LibraryException = Datalogics.PDFL.LibraryException;
 
 namespace PdfPageManager.ViewModels
 {
@@ -158,7 +160,8 @@ namespace PdfPageManager.ViewModels
 
             foreach (var file in files)
             {
-                var document = _documentCache.GetOrOpen(file);
+                var document = TryOpenDocument(file);
+                if (document == null) continue;
                 for (var i = 0; i < document.NumPages; i++)
                     Pages.Insert(insertIndex++, new PageViewModel(document, file, i, _renderService));
             }
@@ -171,7 +174,8 @@ namespace PdfPageManager.ViewModels
             var files = _fileDialogService.ShowOpenPdfDialog(multiSelect: false);
             if (files == null || files.Length == 0) return;
 
-            var document = _documentCache.GetOrOpen(files[0]);
+            var document = TryOpenDocument(files[0]);
+            if (document == null) return;
             target.RetargetSource(document, files[0], 0);
         }
 
@@ -201,7 +205,8 @@ namespace PdfPageManager.ViewModels
 
             foreach (var reference in references)
             {
-                var document = _documentCache.GetOrOpen(reference.SourceFilePath);
+                var document = TryOpenDocument(reference.SourceFilePath);
+                if (document == null) continue;
                 var pasted = new PageViewModel(document, reference.SourceFilePath, reference.SourcePageIndex, _renderService)
                 {
                     RotationDegrees = reference.RotationDegrees
@@ -220,7 +225,8 @@ namespace PdfPageManager.ViewModels
 
             foreach (var file in files.Where(f => Path.GetExtension(f).Equals(".pdf", StringComparison.OrdinalIgnoreCase)))
             {
-                var document = _documentCache.GetOrOpen(file);
+                var document = TryOpenDocument(file);
+                if (document == null) continue;
                 for (var i = 0; i < document.NumPages; i++)
                     Pages.Add(new PageViewModel(document, file, i, _renderService));
             }
@@ -254,7 +260,19 @@ namespace PdfPageManager.ViewModels
                 ? Path.Combine(Path.GetDirectoryName(fullPath)!, $"~{Path.GetFileName(fullPath)}.tmp")
                 : fullPath;
 
-            _assemblyService.SaveAs(Pages, writePath);
+            // Protection follows the opened file (also for Save As).
+            var security = CurrentPdfPath != null ? _documentCache.GetSecurity(CurrentPdfPath) : null;
+
+            try
+            {
+                _assemblyService.SaveAs(Pages, writePath, security);
+            }
+            catch (LibraryException ex)
+            {
+                if (File.Exists(writePath) && overwritingOpenSource) File.Delete(writePath);
+                ShowError($"Could not save \"{Path.GetFileName(fullPath)}\".", ex);
+                return;
+            }
 
             if (overwritingOpenSource)
             {
@@ -262,6 +280,10 @@ namespace PdfPageManager.ViewModels
                 File.Copy(writePath, fullPath, overwrite: true);
                 File.Delete(writePath);
             }
+
+            // Remember the passwords for the saved file so reloading it doesn't prompt again.
+            if (CurrentPdfPath != null)
+                _documentCache.TransferSecurity(CurrentPdfPath, fullPath);
 
             LoadPdf(fullPath);
         }
@@ -276,7 +298,8 @@ namespace PdfPageManager.ViewModels
         /// <summary>Opens (or re-opens) a PDF and replaces the working list with one PageViewModel per page.</summary>
         public void LoadPdf(string path)
         {
-            var document = _documentCache.GetOrOpen(path);
+            var document = TryOpenDocument(path);
+            if (document == null) return; // cancelled or failed: keep the current pages
 
             Pages.Clear();
             for (var i = 0; i < document.NumPages; i++)
@@ -285,6 +308,30 @@ namespace PdfPageManager.ViewModels
             CurrentPdfPath = path;
             IsDirty = false;
         }
+
+        /// <summary>
+        /// Opens a PDF through the cache (which prompts for passwords if needed). Returns null when
+        /// the user cancels the password prompt or the file can't be opened (an error is shown).
+        /// </summary>
+        private Document? TryOpenDocument(string path)
+        {
+            try
+            {
+                return _documentCache.GetOrOpen(path);
+            }
+            catch (OperationCanceledException)
+            {
+                return null;
+            }
+            catch (LibraryException ex)
+            {
+                ShowError($"Could not open \"{Path.GetFileName(path)}\".", ex);
+                return null;
+            }
+        }
+
+        private static void ShowError(string message, Exception ex) =>
+            MessageBox.Show($"{message}\n\n{ex.Message}","PDF Page Manager", MessageBoxButton.OK, MessageBoxImage.Error);
 
         private void ViewHelp()
         {

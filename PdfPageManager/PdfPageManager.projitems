@@ -23,11 +23,13 @@
     <Compile Include="$(MSBuildThisFileDirectory)Services\FileDialogService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\IFileDialogService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\IPageClipboardService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IPasswordPromptService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfAssemblyService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfDocumentCache.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfLibraryService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\IPdfRenderService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\PageClipboardService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PasswordPromptService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\PdfAssemblyService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\PdfDocumentCache.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\PdfLibraryService.cs" />

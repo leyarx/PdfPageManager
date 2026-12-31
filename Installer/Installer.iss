@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=8037936C-9F4D-436A-88BF-EF8718BBED89
 AppName=PDF Page Manager
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=LEYARX
 AppPublisherURL=-
 AppSupportURL=-
